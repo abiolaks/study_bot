@@ -41,7 +41,6 @@ app.add_middleware(
     allow_methods=["*"],  # allow all HTTP methods
     allow_headers=["*"],  # allow all headers
     allow_credentials=True,  # allow credentials (cookies, authorization headers, etc.)
-    
 )
 
 # system prompt for the chatbot to define its behavior and scope
@@ -103,11 +102,9 @@ Response Style:
 - Adjust explanation depth based on the user's academic level if specified
 """
 # create a prompt template for the chatbot
-prompt = ChatPromptTemplate.from_messages([
-    ("system", system_prompt),
-    ("placeholder", "{history}"),
-    ("user", "{questions}")
-])
+prompt = ChatPromptTemplate.from_messages(
+    [("system", system_prompt), ("placeholder", "{history}"), ("user", "{questions}")]
+)
 
 
 # attach prompt template to the llm instance
@@ -136,7 +133,7 @@ def home():
 def chat(request: ChatRequest):
     history = get_history(request.user_id)  # get the chat history for the user
     response = chain.invoke(
-        {"history": history, "question": request.question}
+        {"history": history, "questions": request.question}
     )  # send a message to the chatbot and print the response
     # Storing the user data in MongoDB
     collection.insert_one(
